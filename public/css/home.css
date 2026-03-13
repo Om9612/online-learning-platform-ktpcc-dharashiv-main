@@ -1,0 +1,301 @@
+/* =========================================
+   Global Variables (The Unified Theme)
+   ========================================= */
+:root {
+    --primary-blue: #0067f6;
+    --primary-hover: #0056b3;
+    --dark-bg: #1e1e1e;
+    --light-bg: #f8f9fa;
+    --text-dark: #333333;
+    --text-light: #ffffff;
+    --border-color: #dddddd;
+    --card-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* =========================================
+   Global Reset & Base Styles
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--light-bg);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* =========================================
+   Unified Navigation Bar (Used on ALL pages)
+   ========================================= */
+.navbar {
+    background-color: var(--text-light);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 10px 30px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar img {
+    height: 40px;
+    margin-right: 10px;
+}
+
+/* The E-Learn Logo Text */
+#logo-name1 { color: var(--text-dark); font-size: 1.5rem; font-weight: bold; }
+#logo-name2 { color: var(--primary-blue); font-size: 1.5rem; font-weight: bold; margin-right: auto; }
+
+/* Navbar Links */
+.navbar a {
+    color: var(--text-dark);
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+    color: var(--primary-blue);
+}
+
+/* Unified Buttons */
+ .navbar button, input[type="submit"] {
+    background-color: var(--primary-blue);
+    color: var(--text-light);
+    border: none;
+    padding: 8px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.btn:hover, .navbar button:hover, input[type="submit"]:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Red Logout Button override */
+.logout-btn { background-color: #ff4d4d !important; }
+.logout-btn:hover { background-color: #cc0000 !important; }
+/* =========================================
+   Profile Dropdown Menu
+   ========================================= */
+.nav-profile {
+    position: relative;
+    display: inline-block;
+}
+
+.profile-btn {
+    font-size: 2.2rem;
+    color: var(--primary-color, #0067f6);
+    cursor: pointer;
+    transition: transform 0.2s ease, color 0.2s ease;
+    display: flex;
+    align-items: center;
+}
+
+
+.profile-btn:hover {
+    transform: scale(1.05);
+    color: #0056b3;
+}
+
+.profile-dropdown {
+    display: none; /* Hidden by default */
+    position: absolute;
+    right: 0;
+    top: 120%; /* Pushes it just below the navbar */
+    background-color: white;
+    min-width: 220px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    border: 1px solid #eee;
+    z-index: 2000;
+    overflow: hidden;
+    animation: dropFadeIn 0.2s ease;
+}
+
+/* This class is added via JavaScript to show the menu */
+.profile-dropdown.show {
+    display: block; 
+}
+
+.dropdown-header {
+    padding: 15px;
+    background-color: #f8f9fa;
+    text-align: left;
+}
+
+.dropdown-header strong {
+    display: block;
+    color: #333;
+    font-size: 1rem;
+}
+
+.dropdown-header span {
+    display: block;
+    color: #777;
+    font-size: 0.8rem;
+    margin-top: 3px;
+}
+
+.profile-dropdown a {
+    padding: 12px 15px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #444;
+    font-size: 0.95rem;
+    transition: background-color 0.2s;
+}
+
+.profile-dropdown a:hover {
+    background-color: #f1f3f5;
+    color: var(--primary-color, #0067f6);
+}
+
+.profile-dropdown hr {
+    margin: 0;
+    border: 0;
+    border-top: 1px solid #eee;
+}
+
+.logout-link {
+    color: #dc3545 !important; /* Red for destructive action */
+}
+
+.logout-link:hover {
+    background-color: #fff5f5 !important;
+}
+
+@keyframes dropFadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.btn{
+    background-color:greenyellow; 
+    color: white;
+    padding: 8px 20px;
+    border-radius: 5px;
+text-decoration: none;
+}
+/* ==========================================
+   Hero Section Styles
+   ========================================== */
+.hero-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 10%;
+    min-height: calc(100vh - 70px); /* Adjusts height to fill screen below navbar */
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    gap: 40px;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 600px;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 35px;
+    line-height: 1.6;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.hero-buttons .btn {
+    padding: 14px 30px;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.primary-btn {
+    background-color: #4CAF50; /* A nice "success/go" green */
+    color: white;
+    border: none;
+}
+
+.primary-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(76, 175, 80, 0.4);
+}
+
+.secondary-btn {
+    background-color: transparent;
+    color: #2c3e50;
+    border: 2px solid #2c3e50;
+}
+
+.secondary-btn:hover {
+    background-color: #2c3e50;
+    color: white;
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+/* Make it responsive for smaller screens (like mobile phones) */
+@media (max-width: 850px) {
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 5%;
+        margin-top: 60px;
+    }
+    .hero-buttons {
+        justify-content: center;
+    }
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    .navbar {
+        padding: 10px 15px;
+    }
+}
+@media (max-width: 480px) {
+    .navbar a {
+        margin: 5px 10px;
+        font-size: 0.9rem;
+    }
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+    .hero-buttons {
+        flex-direction: column;
+    }
+}
